@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>DropShirts | Premium Essentials</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     
@@ -35,57 +35,78 @@
             --border: #262626;
         }
 
-        /* BASE STYLES */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        img { max-width: 100%; height: auto; display: block; }
+        
         body { 
             font-family: 'Inter', sans-serif; 
             background-color: var(--background); 
             color: var(--foreground); 
             line-height: 1.6;
             transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden; /* Prevents horizontal scroll bugs */
         }
         
-        /* NAVIGATION */
+        /* RESPONSIVE NAVIGATION */
         nav { 
             display: flex; justify-content: space-between; align-items: center; 
-            padding: 25px 5%; position: sticky; top: 0; 
+            padding: 20px 5%; position: sticky; top: 0; 
             background: var(--background); z-index: 1000; 
             border-bottom: 1px solid var(--border); 
         }
-        .logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: bold; letter-spacing: -1px; }
-        .nav-links { display: flex; gap: 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
-        .nav-links span { cursor: pointer; color: var(--muted-foreground); transition: 0.2s; }
+        .logo { font-family: 'Playfair Display', serif; font-size: clamp(18px, 4vw, 22px); font-weight: bold; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: clamp(10px, 3vw, 25px); font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+        .nav-links span { cursor: pointer; color: var(--muted-foreground); transition: 0.2s; white-space: nowrap; }
         .nav-links span:hover { color: var(--foreground); }
 
         /* HERO SECTION */
-        .hero { height: 40vh; display: flex; align-items: center; justify-content: center; text-align: center; }
-        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 400; font-style: italic; }
+        .hero { height: 35vh; min-height: 250px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 5%; }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 400; font-style: italic; }
 
-        /* PRODUCT GRID */
-        .page { display: none; }
-        .active { display: block; }
-        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 5%; margin-bottom: 50px; }
+        /* THE UNBREAKABLE GRID */
+        .page { display: none; width: 100%; }
+        .active { display: block; animation: fadeIn 0.4s ease; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .grid { 
+            display: grid; 
+            /* This line makes it responsive: it fits as many 250px items as possible */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); 
+            gap: 24px; 
+            padding: 0 5%; 
+            margin-bottom: 50px; 
+        }
 
         .product-card { 
             background: var(--card); border: 1px solid var(--border); 
             border-radius: var(--radius); overflow: hidden; transition: 0.3s;
+            height: 100%;
         }
-        .product-card:hover { border-color: var(--primary); }
+        .product-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        
         .img-box { position: relative; background: var(--muted); aspect-ratio: 3/4; overflow: hidden; }
         .img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
-        .product-card:hover img { transform: scale(1.05); }
 
         .quick-add { 
             position: absolute; bottom: 0; width: 100%; background: var(--primary); 
-            color: var(--primary-foreground); padding: 15px; text-align: center; 
-            font-size: 10px; text-transform: uppercase; font-weight: 600; 
-            cursor: pointer; opacity: 0; transition: 0.3s;
+            color: var(--primary-foreground); padding: 18px; text-align: center; 
+            font-size: 11px; text-transform: uppercase; font-weight: 600; 
+            cursor: pointer; transition: 0.3s;
         }
-        .product-card:hover .quick-add { opacity: 1; }
-        .product-meta { padding: 15px; display: flex; justify-content: space-between; font-size: 13px; }
 
-        /* SETTINGS SWITCH STYLES */
-        .settings-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; max-width: 500px; margin: 40px auto; }
+        /* Desktop only hover effect */
+        @media (min-width: 768px) {
+            .quick-add { opacity: 0; transform: translateY(10px); }
+            .product-card:hover .quick-add { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-meta { padding: 15px; display: flex; justify-content: space-between; font-size: 14px; }
+        .price { font-weight: 600; }
+
+        /* SETTINGS SWITCH */
+        .settings-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(20px, 5vw, 32px); max-width: 500px; margin: 20px auto; width: 90%; }
         .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); }
         
         .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
@@ -94,16 +115,18 @@
         .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 2px; bottom: 2px; background-color: var(--primary); transition: .4s; border-radius: 50%; }
         input:checked + .slider:before { transform: translateX(20px); }
 
-        /* MODAL */
-        #orderModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index:2000; align-items:center; justify-content:center; }
-        .modal-content { background: var(--card); padding: 40px; width: 95%; max-width: 400px; border-radius: var(--radius); border: 1px solid var(--border); }
-        form input, form select, form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: var(--radius); font-family: inherit; }
-        .submit-btn { width: 100%; background: var(--primary); color: var(--primary-foreground); padding: 15px; border: none; border-radius: var(--radius); text-transform: uppercase; font-weight: 600; cursor: pointer; }
+        /* MODAL RESPONSIVENESS */
+        #orderModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index:2000; align-items:center; justify-content:center; padding: 20px; }
+        .modal-content { background: var(--card); padding: clamp(20px, 8vw, 40px); width: 100%; max-width: 420px; border-radius: var(--radius); border: 1px solid var(--border); overflow-y: auto; max-height: 90vh; }
+        
+        form input, form select, form textarea { width: 100%; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: var(--radius); font-family: inherit; font-size: 16px; /* 16px prevents iOS zoom-in bug on inputs */ }
+        .submit-btn { width: 100%; background: var(--primary); color: var(--primary-foreground); padding: 16px; border: none; border-radius: var(--radius); text-transform: uppercase; font-weight: 600; cursor: pointer; font-size: 13px; }
 
-        footer { padding: 50px 5%; border-top: 1px solid var(--border); font-size: 10px; color: var(--muted-foreground); text-transform: uppercase; display: flex; justify-content: space-between; }
+        /* FOOTER */
+        footer { padding: 40px 5%; border-top: 1px solid var(--border); font-size: 10px; color: var(--muted-foreground); text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
-        @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .hero-content h1 { font-size: 2.2rem; } }
+        /* JOURNAL ADJUSTMENTS */
+        .journal-container { background: var(--card); border: 1px solid var(--border); padding: clamp(30px, 8vw, 60px); border-radius: var(--radius); }
     </style>
 </head>
 <body>
@@ -127,45 +150,45 @@
         <div class="grid">
             <div class="product-card">
                 <div class="img-box">
-                    <img src="images/bone.jpg" alt="Bone">
+                    <img src="images/bone.jpg" alt="Bone Shirt">
                     <div class="quick-add" onclick="openOrder('Bone Heavyweight')">Order Now</div>
                 </div>
                 <div class="product-meta"><span>Bone (270 GSM)</span><span class="price">৳650</span></div>
             </div>
             <div class="product-card">
                 <div class="img-box">
-                    <img src="images/black.jpg" alt="Black">
+                    <img src="images/black.jpg" alt="Black Shirt">
                     <div class="quick-add" onclick="openOrder('Black Heavyweight')">Order Now</div>
                 </div>
                 <div class="product-meta"><span>Black (270 GSM)</span><span class="price">৳650</span></div>
             </div>
             <div class="product-card">
                 <div class="img-box">
-                    <img src="images/mist.jpg" alt="Acid Wash">
+                    <img src="images/mist.jpg" alt="Acid Wash Shirt">
                     <div class="quick-add" onclick="openOrder('Acid Wash')">Order Now</div>
                 </div>
-                <div class="product-meta"><span>Acid Wash</span><span class="price">৳650</span></div>
+                <div class="product-meta"><span>Acid Wash (270 GSM)</span><span class="price">৳650</span></div>
             </div>
             <div class="product-card">
                 <div class="img-box">
-                    <img src="images/heather.jpg" alt="Heather">
+                    <img src="images/heather.jpg" alt="Heather Shirt">
                     <div class="quick-add" onclick="openOrder('Heather Heavyweight')">Order Now</div>
                 </div>
-                <div class="product-meta"><span>Heather</span><span class="price">৳650</span></div>
+                <div class="product-meta"><span>Heather (270 GSM)</span><span class="price">৳650</span></div>
             </div>
         </div>
 
-        <div style="padding: 40px 5%; max-width: 600px; margin: 0 auto 100px; text-align: center; background: var(--muted); border-radius: var(--radius); border: 1px solid var(--border);">
-            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 10px;">Shipping</h3>
-            <p style="font-size: 13px; color: var(--muted-foreground);">Narayanganj: ৳80 | Dhaka: ৳120 | Outside: ৳150</p>
+        <div style="padding: 40px 5%; max-width: 600px; margin: 0 auto 80px; text-align: center; background: var(--muted); border-radius: var(--radius); width: 90%;">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 10px;">Local Delivery</h3>
+            <p style="font-size: clamp(11px, 3vw, 13px); color: var(--muted-foreground); letter-spacing: 1px;">Narayanganj: ৳80 | Dhaka: ৳120 | Outside: ৳150</p>
         </div>
     </div>
 
     <div id="journal" class="page">
-        <div style="padding: 80px 5%; max-width: 750px; margin: 0 auto;">
-            <div style="background: var(--card); border: 1px solid var(--border); padding: 60px 10%; border-radius: var(--radius);">
-                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-style: italic; margin-bottom: 30px; text-align: center;">The Founder's Note</h2>
-                <div style="line-height: 1.8; color: var(--foreground); font-size: 16px;">
+        <div style="padding: 40px 5%; max-width: 800px; margin: 0 auto;">
+            <div class="journal-container">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 6vw, 2.8rem); font-style: italic; margin-bottom: 30px; text-align: center;">The Founder's Note</h2>
+                <div style="line-height: 1.8; color: var(--foreground); font-size: clamp(14px, 4vw, 16px);">
                     <p style="margin-bottom: 20px;">My name is <strong>Anaf Tyfin Khan</strong>. I’m 14 years old, and I started <strong>DropShirts</strong> because I wanted to create something that didn't exist in my local market: a truly premium, heavyweight essential t-shirt.</p>
                     <p style="margin-bottom: 20px;">Living in Bangladesh, we are surrounded by garment manufacturing, yet finding that perfect boxy, thick fabric fit is harder than it looks. I spent weeks researching GSM, sourcing the right cotton, and designing a minimalist look that speaks for itself.</p>
                     <p style="margin-bottom: 20px;">I’m starting this journey by selling to my inner circle, my friends. They are my first models and my biggest critics. When you receive a DropShirts package in our signature <strong>black matte mailer</strong> know that it was packed by a 14 year old with a vision to change the local streetwear game.</p>
@@ -176,13 +199,13 @@
     </div>
 
     <div id="settings" class="page">
-        <div style="padding: 80px 5%; text-align: center;">
-            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 30px;">Settings</h2>
+        <div style="padding: 60px 5%; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 10px;">Preferences</h2>
             <div class="settings-card">
                 <div class="setting-item">
                     <div style="text-align: left;">
                         <p style="font-weight: 600; font-size: 14px;">Dark Mode</p>
-                        <p style="font-size: 12px; color: var(--muted-foreground);">Toggle between themes</p>
+                        <p style="font-size: 12px; color: var(--muted-foreground);">Toggle your visual style</p>
                     </div>
                     <label class="switch">
                         <input type="checkbox" id="themeCheckbox" onclick="toggleTheme()">
@@ -191,35 +214,43 @@
                 </div>
                 <div class="setting-item" style="border:none;">
                     <div style="text-align: left;">
-                        <p style="font-weight: 600; font-size: 14px;">Location</p>
-                        <p style="font-size: 12px; color: var(--muted-foreground);">Narayanganj, Bangladesh</p>
+                        <p style="font-weight: 600; font-size: 14px;">Location Settings</p>
+                        <p style="font-size: 12px; color: var(--muted-foreground);">Optimized for Narayanganj, BD</p>
                     </div>
                 </div>
             </div>
+            <button onclick="showPage('shop')" style="background: none; border: none; color: var(--muted-foreground); cursor: pointer; font-size: 11px; text-transform: uppercase; margin-top: 20px;">Return to Shop</button>
         </div>
     </div>
 
     <div id="orderModal">
         <div class="modal-content">
-            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Order Details</h2>
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 20px; font-size: 1.5rem;">Secure Order</h2>
             <form action="https://formspree.io/f/mjgeljel" method="POST">
                 <input type="hidden" name="Product" id="formProduct">
                 <select name="Size" required>
-                    <option value="" disabled selected>Size</option>
-                    <option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                    <option value="" disabled selected>Select Size</option>
+                    <option value="M">Medium (M)</option><option value="L">Large (L)</option><option value="XL">Extra Large (XL)</option>
                 </select>
                 <input type="text" name="Name" placeholder="Full Name" required>
-                <input type="tel" name="Phone" placeholder="Phone Number" required>
-                <textarea name="Address" placeholder="Delivery Address" required></textarea>
-                <button type="submit" class="submit-btn">Confirm Order</button>
-                <p onclick="closeOrder()" style="text-align:center; margin-top:15px; font-size:12px; cursor:pointer; color:var(--muted-foreground)">Cancel</p>
+                <input type="tel" name="Phone" placeholder="Mobile Number" required>
+                <textarea name="Address" placeholder="Delivery Address (Area + City)" rows="3" required></textarea>
+                <button type="submit" class="submit-btn">Place Order via Formspree</button>
+                <p onclick="closeOrder()" style="text-align:center; margin-top:20px; font-size:12px; cursor:pointer; color:var(--muted-foreground)">Close Window</p>
             </form>
         </div>
     </div>
 
     <script>
+        // Check system preference for dark mode on load
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+            document.getElementById('themeCheckbox').checked = true;
+        }
+
         function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('themeCheckbox').checked = isDark;
         }
 
         function showPage(pageId) {
@@ -231,10 +262,12 @@
         function openOrder(productName) {
             document.getElementById('orderModal').style.display = 'flex';
             document.getElementById('formProduct').value = productName;
+            document.body.style.overflow = 'hidden'; // Stop background scroll
         }
 
         function closeOrder() {
             document.getElementById('orderModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Re-enable scroll
         }
 
         window.onclick = function(event) {
@@ -244,7 +277,7 @@
 
     <footer>
         <div>&copy; 2026 DROPSHIRTS.BD</div>
-        <div>Narayanganj, Bangladesh</div>
+        <div>Narayanganj &bull; Dhaka &bull; Chittagong</div>
     </footer>
 </body>
 </html>
