@@ -15,7 +15,8 @@ DropShirts.BD focuses on high-quality, heavyweight essential tees. This reposito
 - ✅ Optimized for mobile shopping
 - ✅ Seamless bKash payment integration
 
-## Current Status
+## Current Status<img width="1280" height="720" alt="Red and Black Retro Landscape YouTube Thumbnail background" src="https://github.com/user-attachments/assets/46a62e72-d1b7-45b2-8f6a-42c0cd106f9e" />
+
 - **Collection:** Drop 01
 - **Focus:** Quality fabric & clean design
 - **Location:** Narayanganj, BD
